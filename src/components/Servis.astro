@@ -1,0 +1,29 @@
+---
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import { contacts, services, SOON } from "../data/site";
+---
+<section id="servis" class="section section--dark on-dark servis">
+  <div class="container servis__grid">
+    <div class="servis__main">
+      <h2>Сервіс, ремонт і паливо</h2>
+      <ul class="services" aria-label="Послуги">
+        {services.map((s) => (
+          <li class="services__item">
+            <h3 class="services__name"><FutureLink note={SOON} class="services__link">{s}</FutureLink></h3>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <aside class="servis__aside" aria-labelledby="servis-ask">
+      <div class="servis__card cut-plate">
+        <p class="servis__ask" id="servis-ask">Опишіть модель і проблему</p>
+        <p class="servis__hint">Напишіть марку генератора, потужність і що сталося. Менеджер підкаже, що робити далі.</p>
+        <div class="actions actions--stack">
+          <a class="btn" href={contacts.telegram} target="_blank" rel="noopener"><Icon name="telegram" size={20} /><span>Написати в Telegram</span></a>
+          <a class="btn btn--outline" href={contacts.main.href}><Icon name="phone" size={20} /><span class="num">{contacts.main.label}</span></a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>

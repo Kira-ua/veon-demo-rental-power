@@ -1,0 +1,83 @@
+/* Hallmark · shape: two stacked plates (sticker) + catalogue rails · genre: modern-minimal · theme: custom · job: book · idea: "борт жовтого генератора Rental Power: чорна табличка, кВт і номер" · vibe: "жовтий корпус, чорна плита, кВт крупно"
+ * paper: #F1EFEA + #F8B532 surface · accent: #F8B532 · display: Geologica · body: IBM Plex Sans · hero: дві плити-наліпка, фото NS90 на межі, номер як кнопка · nav: black bar, 5 anchors + phone + Telegram/Viber · footer: black plate, sections, legal entity, socials · imagery: client photos · signature: справжній жовтий генератор з наліпкою + номер (093) 903-78-70 набором як на борту
+ * axes: light/grotesk-sans/chromatic-amber · posture: committed (brand-yellow surface) · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: E (motion), kept to 4 effects from concept.md, transform/opacity/clip-path only */
+/* Hallmark · waive 23 · accent ~60% of the 1280x800 fold · committed posture: brand yellow #F8B532 is the surface of the hero plate, as the body of the client's generator (concept.md §4–5), not a highlight colour */
+/* Hallmark · waive 39b · a.btn-call 64–78px · the phone number is the hero's signature, set large as on the generator sticker (concept.md §5) */
+/* Hallmark · WARN 42 confirmed: footer is a black plate with brand + 3 short link columns + legal row, as concept.md §5 row 7 · WARN 49 confirmed: phone labels carry nowrap on the number span */
+/* Client design tokens: from design/concept.md (veon-concept: colors #F8B532, #1E1C18, #F1EFEA, #FBFAF7, #5C5850, #E49941; fonts Geologica, IBM Plex Sans). */
+:root {
+  /* palette (concept.md §8 «Дизайн-система») */
+  --c-yellow: #F8B532;      /* корпус / бренд-поверхня */
+  --c-ink: #1E1C18;         /* плита, текст */
+  --c-concrete: #F1EFEA;    /* бетон, фон каталогів; текст на плиті */
+  --c-light: #FBFAF7;       /* світла поверхня: товари, поля */
+  --c-muted: #5C5850;       /* вторинний текст лише на світлому */
+  --c-muted-dark: #A9A49A;  /* вторинний текст на плиті */
+  --c-orange: #E49941;      /* натиснутий стан, активна позначка */
+  --c-edge: #8A857B;        /* межі полів */
+  --c-error: #A8321E;
+
+  --color-bg: var(--c-concrete);
+  --color-text: var(--c-ink);
+  --color-accent: var(--c-yellow);
+  --color-rule: var(--c-ink);
+
+  --font-display: "Geologica Variable", "Geologica", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, sans-serif;
+
+  /* type scale 390 → 1440 */
+  --text-h1: clamp(2.5rem, 1.55rem + 3.9vw, 5.5rem);      /* 40 → 88 */
+  --text-h2: clamp(2rem, 1.45rem + 2.3vw, 3.5rem);        /* 32 → 56 */
+  --text-h3: clamp(1.5rem, 1.31rem + 0.76vw, 2rem);       /* 24 → 32 */
+  --text-lead: clamp(1.25rem, 1.2rem + 0.19vw, 1.375rem); /* 20 → 22 */
+  --text-body: clamp(1.0625rem, 1.04rem + 0.1vw, 1.125rem); /* 17 → 18 */
+  --text-small: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem); /* 14 → 15 */
+  --text-figure: clamp(3.5rem, 2.2rem + 5.4vw, 6rem);     /* ставка 56 → 96 */
+
+  --w-regular: 400;
+  --w-semi: 600;
+  --w-bold: 700;
+
+  /* spacing 4/8 */
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+  --space-4xl: 6rem;
+  --space-5xl: 8rem;
+  --space-6xl: 10rem;
+  --section-gap: clamp(4rem, 2.5rem + 6vw, 8rem);
+
+  /* shape: 45° cut corner from the logo mark, no radii */
+  --radius: 0;
+  --cut-btn: 10px;
+  --cut-photo: 24px;
+  --cut-plate: clamp(24px, 1rem + 1.5vw, 40px);
+
+  /* layout */
+  --space: clamp(1.25rem, 0.75rem + 2vw, 2.5rem); /* page gutters 20 → 40 */
+  --container: 1360px;
+  --gap: 1.5rem;
+  --header-h: 72px;
+  --header-h-compact: 56px;
+  --bar-h: 64px;
+
+  /* motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 200ms;
+  --dur-tab: 250ms;
+  --dur: 600ms;
+  --dur-long: 700ms;
+
+  --z-raised: 10;
+  --z-sticky: 200;
+  --z-nav: 300;
+  --z-tooltip: 600;
+}

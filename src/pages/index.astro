@@ -1,0 +1,26 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Orenda from "../components/Orenda.astro";
+import Prodazh from "../components/Prodazh.astro";
+import Servis from "../components/Servis.astro";
+import Umovy from "../components/Umovy.astro";
+import Kontakty from "../components/Kontakty.astro";
+import Footer from "../components/Footer.astro";
+import MobileBar from "../components/MobileBar.astro";
+
+const title = "Оренда генераторів у Києві — продаж і сервіс | Rental Power";
+const description = "Оренда дизельних генераторів 10–538 кВт від доби з доставкою й підключенням, без застави. Продаж нових і вживаних генераторів, ремонт і паливо. Київ.";
+---
+<Base lang="uk" title={title} description={description}>
+  <Header slot="header" />
+  <Hero />
+  <Orenda />
+  <Prodazh />
+  <Servis />
+  <Umovy />
+  <Kontakty />
+  <Footer slot="footer" />
+  <MobileBar slot="footer" />
+</Base>

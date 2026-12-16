@@ -1,0 +1,70 @@
+---
+import Icon from "./Icon.astro";
+import { contacts, FORM_SOON } from "../data/site";
+---
+<section id="kontakty" class="section section--yellow kontakty">
+  <div class="container kontakty__grid">
+    <div class="kontakty__info">
+      <h2>Контакти</h2>
+      <ul class="phones">
+        <li class="phones__item">
+          <a class="phones__num num" href={contacts.main.href}>{contacts.main.label}</a>
+          <span class="phones__role">основний номер, також Viber</span>
+        </li>
+        <li class="phones__item">
+          <a class="phones__num num" href={contacts.sales.href}>{contacts.sales.label}</a>
+          <span class="phones__role">відділ оренди та продажу</span>
+        </li>
+        <li class="phones__item">
+          <a class="phones__num num" href={contacts.office.href}>{contacts.office.label}</a>
+          <span class="phones__role">офіс</span>
+        </li>
+      </ul>
+      <div class="actions">
+        <a class="btn" href={contacts.telegram} target="_blank" rel="noopener"><Icon name="telegram" size={20} /><span>Telegram</span></a>
+        <a class="btn" href={contacts.viber}><Icon name="viber" size={20} /><span>Viber</span></a>
+        <a class="btn btn--outline" href={contacts.email.href}><Icon name="mail" size={20} /><span>{contacts.email.label}</span></a>
+      </div>
+      <address class="address">
+        <Icon name="pin" size={24} class="address__icon" />
+        <span>
+          <strong>{contacts.address}</strong><br />
+          {contacts.addressNote}.<br />
+          <a class="link" href={contacts.map} target="_blank" rel="noopener">Відкрити на карті</a>
+        </span>
+      </address>
+      <p class="kontakty__hours">Графік роботи уточнюйте за телефоном.</p>
+    </div>
+
+    <form class="request" aria-labelledby="request-title" onsubmit="return false" novalidate>
+      <p class="request__title" id="request-title">Запит менеджеру</p>
+      <div class="field">
+        <label for="rq-name">Ім'я</label>
+        <input id="rq-name" name="name" type="text" autocomplete="name" required />
+      </div>
+      <div class="field">
+        <label for="rq-phone">Телефон</label>
+        <input id="rq-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380" required />
+      </div>
+      <fieldset class="choice">
+        <legend>Що потрібно</legend>
+        <label><input type="radio" name="need" value="rent" checked /> Оренда</label>
+        <label><input type="radio" name="need" value="buy" /> Купівля</label>
+        <label><input type="radio" name="need" value="service" /> Сервіс або паливо</label>
+      </fieldset>
+      <div class="field">
+        <label for="rq-task">Потужність або задача</label>
+        <input id="rq-task" name="task" type="text" autocomplete="off" />
+      </div>
+      <fieldset class="choice">
+        <legend>Хто замовляє</legend>
+        <label><input type="radio" name="who" value="person" checked /> Фізична особа</label>
+        <label><input type="radio" name="who" value="company" /> Юридична особа</label>
+      </fieldset>
+      <div class="request__send">
+        <button class="btn btn--outline" type="submit" disabled aria-describedby="request-note">Надіслати</button>
+        <p class="request__note" id="request-note">{FORM_SOON}. Зараз найшвидше — подзвонити <a class="link num nowrap" href={contacts.main.href}>{contacts.main.label}</a> або написати в <a class="link" href={contacts.telegram} target="_blank" rel="noopener">Telegram</a> чи <a class="link" href={contacts.viber}>Viber</a>.</p>
+      </div>
+    </form>
+  </div>
+</section>

@@ -1,0 +1,26 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { SOON, delivery, payment } from "../data/site";
+
+const cols = [
+  { title: "Доставка", ...delivery },
+  { title: "Оплата", ...payment },
+];
+---
+<section id="umovy" class="section section--concrete umovy">
+  <div class="container">
+    <h2>Доставка і оплата</h2>
+    <div class="umovy__cols">
+      {cols.map((c) => (
+        <div class="umovy__col">
+          <h3>{c.title}</h3>
+          <p class="umovy__figure"><span class="umovy__value num">{c.figure}</span> <span class="umovy__note">{c.figureNote}</span></p>
+          <ul class="facts">
+            {c.items.map((li) => <li>{li}</li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+    <p class="umovy__more"><FutureLink note={SOON}>Усі умови доставки, оплати й оренди</FutureLink></p>
+  </div>
+</section>

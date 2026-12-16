@@ -1,0 +1,132 @@
+---
+import { Picture } from "astro:assets";
+import fogo from "../assets/photos/fogo-f3001is.jpg";
+import fdk from "../assets/photos/full-fdk-10000le3.jpg";
+import fdl from "../assets/photos/full-fdl16500sc3.jpg";
+import fb20 from "../assets/photos/full-fb-20.jpg";
+import tmg from "../assets/photos/tmg-tmgb-300.jpg";
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import { contacts, kpHref, homeItems, businessItems, SOON } from "../data/site";
+
+const imgs = { fogo, fdk, fdl, fb20, tmg } as const;
+const cutout = new Set(["fogo", "fdk", "fdl"]); // product shots on white: multiply on the light surface
+const price = (p: string) => p.replace(/ /g, " ");
+// width of a rail item grows with the power class
+const size = (kw: string) => {
+  const v = parseFloat(kw.replace(",", "."));
+  return v < 5 ? "s" : v < 15 ? "m" : v < 100 ? "l" : "xl";
+};
+const panels = [
+  { id: "home", tab: "Для дому", items: homeItems },
+  { id: "business", tab: "Для бізнесу", items: businessItems },
+];
+---
+<section id="prodazh" class="section section--light prodazh" data-rec="R-109,R-112">
+  <div class="container">
+    <div class="prodazh__head">
+      <h2>Продаж генераторів для дому та бізнесу</h2>
+      <div class="tabs" role="tablist" aria-label="Для кого генератор" data-tabs>
+        {panels.map((p, i) => (
+          <button class="tabs__tab" type="button" role="tab" id={`tab-${p.id}`} aria-controls={`panel-${p.id}`}
+            aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>{p.tab}</button>
+        ))}
+      </div>
+    </div>
+
+    <div class="tabs__panels" data-panels>
+      {panels.map((p, i) => (
+        <div class="tabs__panel" role="tabpanel" id={`panel-${p.id}`} aria-labelledby={`tab-${p.id}`} tabindex="0" data-active={i === 0 ? "" : undefined}>
+          <p class="tabs__nojs">{p.tab}</p>
+          <ul class="rail" data-scroll-edge aria-label={`Генератори: ${p.tab.toLowerCase()}`}>
+            {p.items.map((it) => (
+              <li class={`rail__item rail__item--${size(it.kw)}`}>
+                <span class="rail__kw num">{it.kw}<small>&nbsp;кВт</small></span>
+                <div class={`rail__photo${cutout.has(it.img) ? " rail__photo--cutout" : " cut-photo"}`} style={`--imgmax:${imgs[it.img].width}px`}>
+                  <Picture src={imgs[it.img]} formats={["avif", "webp"]} widths={[280, 480, 720]}
+                    sizes="(min-width: 64em) 360px, 70vw" alt="" loading="lazy" decoding="async" class="rail__img" />
+                </div>
+                <h3 class="rail__name">{it.name}</h3>
+                <p class="rail__price num">{price(it.price)}&nbsp;грн</p>
+                {p.id === "home" ? (
+                  <a class="link rail__act" href={contacts.viber}>Запитати про модель у Viber</a>
+                ) : (
+                  <a class="link rail__act" href={kpHref}>Запросити КП</a>
+                )}
+              </li>
+            ))}
+          </ul>
+
+          {p.id === "home" ? (
+            <div class="prodazh__notes">
+              <p><strong>Безвідсоткова розстрочка на 3 місяці.</strong></p>
+              <p>Доставка Новою Поштою по Україні — 1–3 дні до відділення.</p>
+              <div class="actions">
+                <FutureLink note={SOON} class="prodazh__all">Весь каталог продажу</FutureLink>
+              </div>
+            </div>
+          ) : (
+            <div class="prodazh__notes">
+              <p class="also"><span>Також:</span>
+                <FutureLink note={SOON}>АВР</FutureLink>
+                <FutureLink note={SOON}>вживані генератори</FutureLink>
+                <FutureLink note={SOON}>генератори на причепі</FutureLink>
+                <FutureLink note={SOON}>Trade-In</FutureLink>
+              </p>
+              <p>Можлива оплата безготівковим розрахунком.</p>
+              <div class="actions">
+                <a class="btn" href={kpHref}><Icon name="mail" size={20} /><span>Запросити КП</span></a>
+                <a class="btn btn--outline" href={contacts.sales.href}><Icon name="phone" size={20} /><span>Відділ продажу <span class="num nowrap">{contacts.sales.label}</span></span></a>
+              </div>
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
+
+    <p class="prodazh__solar">Сонячні панелі: <FutureLink note={SOON}>двосторонні панелі LONGI</FutureLink></p>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-tabs]");
+  const wrap = document.querySelector<HTMLElement>("[data-panels]");
+  if (root && wrap) {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const select = (tab: HTMLButtonElement, focus = false, animate = true) => {
+      wrap.classList.toggle("is-switched", animate);
+      for (const t of tabs) {
+        const on = t === tab;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+        const panel = document.getElementById(t.getAttribute("aria-controls") || "");
+        if (panel) { if (on) panel.setAttribute("data-active", ""); else panel.removeAttribute("data-active"); }
+      }
+      if (focus) tab.focus();
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener("click", () => select(tab));
+      tab.addEventListener("keydown", (e) => {
+        let n = -1;
+        if (e.key === "ArrowRight") n = (i + 1) % tabs.length;
+        else if (e.key === "ArrowLeft") n = (i - 1 + tabs.length) % tabs.length;
+        else if (e.key === "Home") n = 0;
+        else if (e.key === "End") n = tabs.length - 1;
+        if (n >= 0) { e.preventDefault(); select(tabs[n], true); }
+      });
+    });
+
+    // deep link to the business tab: #biznes, #business, #dlya-biznesu, #panel-business, #tab-business
+    const bizHashes = new Set(["biznes", "business", "dlya-biznesu", "panel-business", "tab-business"]);
+    const fromHash = (scroll: boolean) => {
+      const h = decodeURIComponent(location.hash.slice(1)).toLowerCase();
+      if (!bizHashes.has(h)) return;
+      const biz = tabs.find((t) => t.id === "tab-business");
+      if (!biz) return;
+      select(biz, false, false);
+      if (scroll) document.getElementById("prodazh")?.scrollIntoView();
+    };
+    fromHash(true);
+    window.addEventListener("hashchange", () => fromHash(true));
+  }
+</script>

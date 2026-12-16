@@ -1,0 +1,12 @@
+{
+  "color": { "semantic": {
+    "yellow": "#F8B532", "ink": "#1E1C18", "concrete": "#F1EFEA", "light": "#FBFAF7",
+    "muted": "#5C5850", "muted-dark": "#A9A49A", "orange": "#E49941", "edge": "#8A857B", "error": "#A8321E"
+  } },
+  "contrast-pairs": [
+    ["ink", "yellow"], ["ink", "concrete"], ["ink", "light"], ["concrete", "ink"],
+    ["muted", "concrete"], ["muted", "light"], ["muted-dark", "ink"], ["yellow", "ink"],
+    ["light", "muted"], ["ink", "orange"], ["error", "concrete"],
+    ["edge", "light", "large"], ["yellow", "ink", "large"], ["ink", "yellow", "large"], ["edge", "ink", "large"]
+  ]
+}

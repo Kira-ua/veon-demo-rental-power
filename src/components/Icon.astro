@@ -1,0 +1,21 @@
+---
+// Functional line icons, 2px stroke, currentColor. Decorative: the label sits next to them.
+interface Props { name: "phone" | "telegram" | "viber" | "pin" | "mail" | "menu" | "close" | "arrow"; size?: number; class?: string; }
+const { name, size = 22, class: cls } = Astro.props;
+---
+<svg class:list={["icon", cls]} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false">
+  {name === "phone" && <path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z" />}
+  {name === "telegram" && <path d="M21.5 3.5 2.5 11l6.5 2.5M21.5 3.5 18 20.5l-9-7M21.5 3.5 9 13.5v6l3.5-3.5" />}
+  {name === "viber" && (
+    <>
+      <path d="M12 2.5c5 0 8.5 2.5 8.5 8s-3.5 8-8.5 8h-1l-3.5 3v-3.5C5 16.5 3.5 14 3.5 10.5c0-5.5 3.5-8 8.5-8Z" />
+      <path d="M9 7.5h1.5l1 2-1 .8a5 5 0 0 0 2.2 2.2l.8-1 2 1V14a1 1 0 0 1-1 1A6 6 0 0 1 8 8.5a1 1 0 0 1 1-1Z" stroke-width="1.6" />
+    </>
+  )}
+  {name === "pin" && (<><path d="M12 21.5s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z" /><circle cx="12" cy="9.5" r="2.5" /></>)}
+  {name === "mail" && (<><path d="M3 5h18v14H3z" /><path d="m3 6 9 7 9-7" /></>)}
+  {name === "menu" && <path d="M3 7h18M3 12h18M3 17h18" />}
+  {name === "close" && <path d="M5 5l14 14M19 5 5 19" />}
+  {name === "arrow" && <path d="M4 12h15M13 6l6 6-6 6" />}
+</svg>

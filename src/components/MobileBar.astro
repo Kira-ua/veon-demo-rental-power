@@ -1,0 +1,28 @@
+---
+import Icon from "./Icon.astro";
+import { contacts } from "../data/site";
+---
+<nav class="mbar on-dark" aria-label="Швидкий зв'язок" data-rec="R-105" data-mbar>
+  <a class="mbar__call" href={contacts.main.href}><Icon name="phone" size={20} /><span>Подзвонити</span></a>
+  <a class="mbar__msg" href={contacts.telegram} target="_blank" rel="noopener"><Icon name="telegram" size={20} /><span>Telegram</span></a>
+  <a class="mbar__msg" href={contacts.viber}><Icon name="viber" size={20} /><span>Viber</span></a>
+</nav>
+
+<script>
+  // R-105: the bar duplicates the hero call block, so it appears only after that block leaves the viewport.
+  // Without JS (or without IntersectionObserver) the bar is always shown.
+  const bar = document.querySelector<HTMLElement>("[data-mbar]");
+  const call = document.querySelector<HTMLElement>("[data-hero-call]");
+  if (bar) {
+    const show = (on: boolean) => {
+      bar.classList.toggle("is-shown", on);
+      bar.inert = !on;
+    };
+    if (call && "IntersectionObserver" in window) {
+      show(false);
+      new IntersectionObserver(([e]) => show(!e.isIntersecting)).observe(call);
+    } else {
+      show(true);
+    }
+  }
+</script>

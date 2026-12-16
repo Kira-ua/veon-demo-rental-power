@@ -1,0 +1,82 @@
+---
+import { Picture } from "astro:assets";
+import ns40 from "../assets/photos/sdmo-ns40.jpg";
+import geko from "../assets/photos/geko-50000.jpg";
+import ns90 from "../assets/photos/sdmo-ns90.jpg";
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import { contacts, brands, fleetRange, SOON } from "../data/site";
+
+// C-004: models on the home page of the current site (prices there have no period, so none here)
+const models = [
+  { name: "SDMO NS40", kw: 32, img: ns40, alt: "Жовтий орендний генератор SDMO NS40 на причепі" },
+  { name: "GEKO 50000", kw: 48, img: geko, alt: "Генератор GEKO 50000 у сірому кожусі на майданчику" },
+  { name: "SDMO NS90", kw: 66, img: ns90, alt: "Жовтий орендний генератор SDMO NS90 на причепі з наліпкою Rental Power" },
+];
+// logarithmic position on the 10 → 538 kW scale, in %
+const span = Math.log(fleetRange.max / fleetRange.min);
+const pos = (kw: number) => +(Math.log(kw / fleetRange.min) / span * 100).toFixed(2);
+const frac = (kw: number) => +(Math.log(kw / fleetRange.min) / span).toFixed(4);
+const ticks = [10, 20, 50, 100, 200, 538];
+---
+<section id="orenda" class="section section--concrete orenda" data-rec="R-103,R-112,R-504">
+  <div class="container">
+    <div class="orenda__head">
+      <h2>Оренда генераторів від доби</h2>
+      <p class="rate">
+        <span class="rate__from">від</span>
+        <span class="rate__value num">1&nbsp;300</span>
+        <span class="rate__unit">грн / доба з&nbsp;ПДВ</span>
+      </p>
+      <p class="rate__note muted">Мінімальний строк — доба. Дизельні генератори 10–538&nbsp;кВт, 43 моделі в каталозі.</p>
+    </div>
+
+    <div class="package cut-plate">
+      <h3 class="package__title">Що входить у добу оренди</h3>
+      <p class="package__line">Доставка, розвантаження, встановлення, підключення до щита, запуск.</p>
+      <p class="package__fuel">Паливо: видаємо з повним баком. Дозаправка, оператор і ТО — додатково.</p>
+      <p class="package__terms"><strong>Без застави.</strong> Потрібні паспорт та ідентифікаційний код. Договір і оплата — на місці доставки.</p>
+    </div>
+
+    <div class="fleet">
+      <h3 class="fleet__title">Потужність парку: <span class="num">10 → 538&nbsp;кВт</span></h3>
+      <div class="kw-scale" data-reveal aria-hidden="true">
+        <div class="kw-scale__track">
+          {ticks.map((t) => (
+            <span class="kw-scale__tick num" style={`left:${pos(t)}%`}>{t}<span class="visually-hidden"> кВт;</span></span>
+          ))}
+          {models.map((m, i) => (
+            <span class="kw-scale__marker" style={`--pn:${frac(m.kw)}; --i:${i}`}>
+              <span class="kw-scale__dot"></span>
+              <span class="kw-scale__label num">{m.kw}<span class="visually-hidden"> кВт;</span></span>
+            </span>
+          ))}
+        </div>
+        <span class="kw-scale__unit">кВт</span>
+      </div>
+
+      <ul class="models" aria-label="Приклади з орендного парку" data-scroll-edge>
+        {models.map((m) => (
+          <li class="model">
+            <FutureLink note={SOON} class="model__link">
+              <span class="model__kw num">{m.kw}<small>&nbsp;кВт</small></span>
+              <Picture src={m.img} formats={["avif", "webp"]} widths={[360, 560]} sizes="(min-width: 64em) 400px, 80vw"
+                alt={m.alt} loading="lazy" decoding="async" class="model__img" />
+              <span class="model__name">{m.name}</span>
+              <span class="model__more">Дивитися в каталозі оренди</span>
+            </FutureLink>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="orenda__foot">
+      <p class="orenda__tasks">Будмайданчик, подія, офіс або магазин, дім — менеджер підбере потужність під вашу задачу.</p>
+      <div class="actions">
+        <a class="btn" href={contacts.sales.href}><Icon name="phone" size={20} /><span>Подзвонити у відділ оренди <span class="num nowrap">{contacts.sales.label}</span></span></a>
+        <a class="btn btn--outline" href={contacts.telegram} target="_blank" rel="noopener"><Icon name="telegram" size={20} /><span>Порадитися в Telegram</span></a>
+      </div>
+      <p class="brands"><span class="brands__label">Бренди парку:</span> {brands.map((b, i) => <span class="brands__item">{b}{i < brands.length - 1 ? "," : ""}</span>)}</p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,71 @@
+---
+import Logo from "../assets/brand/logo_bottom.svg";
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import { nav, contacts, SOON } from "../data/site";
+---
+<header class="site-header" data-header data-rec="R-102">
+  <div class="container site-header__bar">
+    <a class="site-header__logo" href="#hero" aria-label="Rental Power, на початок сторінки">
+      <Logo width="176" height="56" aria-hidden="true" />
+    </a>
+
+    <nav class="site-nav" id="site-nav" aria-label="Основне меню" data-nav>
+      <ul class="site-nav__list">
+        {nav.map((item) => (
+          <li><a class="site-nav__link" href={item.href}>{item.label}</a></li>
+        ))}
+      </ul>
+      <div class="site-nav__lang" aria-label="Мова сайту" role="group">
+        <span class="site-nav__lang-current" aria-current="true">UA</span>
+        <FutureLink note={SOON} class="site-nav__lang-ru"><span lang="ru">RU</span></FutureLink>
+      </div>
+    </nav>
+
+    <div class="site-header__contact">
+      <a class="hdr-phone" href={contacts.main.href}>
+        <Icon name="phone" size={20} />
+        <span class="hdr-phone__num">{contacts.main.label}</span>
+      </a>
+      <a class="hdr-icon hdr-icon--msg" href={contacts.telegram} target="_blank" rel="noopener" aria-label="Написати в Telegram">
+        <Icon name="telegram" size={20} />
+      </a>
+      <a class="hdr-icon hdr-icon--msg" href={contacts.viber} aria-label="Написати у Viber">
+        <Icon name="viber" size={20} />
+      </a>
+      <button class="hdr-icon menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-btn>
+        <span class="menu-btn__open"><Icon name="menu" size={22} /></span>
+        <span class="menu-btn__close"><Icon name="close" size={22} /></span>
+        <span class="visually-hidden">Меню</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>("[data-header]");
+  const btn = document.querySelector<HTMLButtonElement>("[data-menu-btn]");
+  const navEl = document.querySelector<HTMLElement>("[data-nav]");
+  if (header && btn && navEl) {
+    const setOpen = (open: boolean) => {
+      btn.setAttribute("aria-expanded", String(open));
+      header.classList.toggle("is-open", open);
+    };
+    btn.addEventListener("click", () => setOpen(btn.getAttribute("aria-expanded") !== "true"));
+    navEl.addEventListener("click", (e) => {
+      if ((e.target as HTMLElement).closest("a")) setOpen(false);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && header.classList.contains("is-open")) { setOpen(false); btn.focus(); }
+    });
+    const mq = window.matchMedia("(min-width: 64em)");
+    mq.addEventListener("change", () => setOpen(false));
+    let compact = false;
+    const onScroll = () => {
+      const next = window.scrollY > 24;
+      if (next !== compact) { compact = next; header.classList.toggle("is-compact", next); }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+</script>

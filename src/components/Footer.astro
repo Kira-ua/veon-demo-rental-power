@@ -1,0 +1,34 @@
+---
+import Logo from "../assets/brand/logo_bottom.svg";
+import FutureLink from "./FutureLink.astro";
+import { nav, socials, contacts, SOON } from "../data/site";
+const more = ["Про нас", "Статті", "ЧаПи", "Гарантія", "Повернення", "Дилерам", "Партнерство", "Вакансії"];
+const legal = ["Публічна оферта", "Умови використання", "Політика конфіденційності", "Обробка персональних даних"];
+---
+<footer class="site-footer on-dark" data-rec="R-102,R-409">
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <a href="#hero" aria-label="Rental Power, на початок сторінки"><Logo width="176" height="56" aria-hidden="true" /></a>
+      <p class="site-footer__legal">Rental Power — ТОВ «РЕНТАЛ-ПАВЕР», код ЄДРПОУ 39708591<br />вул. Плодова, 1, Київ (індекс 04128)/p>
+      <p><a class="site-footer__phone num" href={contacts.main.href}>{contacts.main.label}</a></p>
+    </div>
+    <nav class="site-footer__col" aria-label="Розділи головної">
+      <p class="site-footer__head">Розділи</p>
+      <ul>{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+    </nav>
+    <div class="site-footer__col">
+      <p class="site-footer__head">Компанія</p>
+      <ul>{more.map((m) => <li><FutureLink note={SOON}>{m}</FutureLink></li>)}</ul>
+    </div>
+    <div class="site-footer__col">
+      <p class="site-footer__head">Соцмережі</p>
+      <ul>
+        {socials.map((s) => <li><a href={s.href} target="_blank" rel="noopener">{s.name}</a></li>)}
+        <li><a href={contacts.telegramBot} target="_blank" rel="noopener">Telegram-бот</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container site-footer__bottom">
+    <ul class="site-footer__docs">{legal.map((l) => <li><FutureLink note={SOON}>{l}</FutureLink></li>)}</ul>
+  </div>
+</footer>

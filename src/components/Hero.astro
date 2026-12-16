@@ -1,0 +1,73 @@
+---
+import { Picture } from "astro:assets";
+import ns90 from "../assets/photos/sdmo-ns90.jpg";
+import Icon from "./Icon.astro";
+import { contacts } from "../data/site";
+
+const tasks = [
+  { href: "#orenda", verb: "Орендувати", desc: "від доби, з доставкою й підключенням" },
+  { href: "#prodazh", verb: "Купити", desc: "для дому та для бізнесу" },
+  { href: "#servis", verb: "Сервіс і паливо", desc: "ремонт, тестування, паливо" },
+];
+---
+<section id="hero" class="hero" data-rec="R-101,R-201,R-505,R-604">
+  <div class="hero__dark">
+    <div class="container hero__dark-inner">
+      <h1 class="hero__title">Оренда, продаж і сервіс генераторів у Києві</h1>
+    </div>
+  </div>
+
+  <div class="hero__lower">
+    <div class="hero__plate">
+      <div class="container hero__grid">
+      <div class="hero__body">
+        <p class="hero__lead">Привеземо, підключимо й запустимо — без застави, від доби.</p>
+
+        <ul class="tasks" aria-label="Що вам потрібно">
+          {tasks.map((t) => (
+            <li>
+              <a class="task" href={t.href}>
+                <span class="task__verb">{t.verb}</span>
+                <span class="task__desc">{t.desc}</span>
+                <Icon name="arrow" size={24} class="task__arrow" />
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <div class="hero__call" data-hero-call>
+          <a class="btn-call" href={contacts.main.href}>
+            <span class="btn-call__label">Подзвонити</span>
+            <span class="btn-call__num">{contacts.main.label}</span>
+          </a>
+          <div class="hero__msg">
+            <a class="btn btn--outline" href={contacts.telegram} target="_blank" rel="noopener">
+              <Icon name="telegram" size={20} /><span>Telegram</span>
+            </a>
+            <a class="btn btn--outline" href={contacts.viber}>
+              <Icon name="viber" size={20} /><span>Viber</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+
+    <div class="container hero__photo-wrap">
+      <figure class="hero__photo" data-rec="R-204">
+        <Picture
+          src={ns90}
+          formats={["avif", "webp"]}
+          widths={[480, 720, 1000]}
+          sizes="(min-width: 64em) min(42vw, 600px), 100vw"
+          alt="Жовтий орендний генератор SDMO NS90 на причепі з наліпкою Rental Power"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+          class="hero__img"
+        />
+        <figcaption class="hero__caption">SDMO NS90, 66 кВт — з орендного парку</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
